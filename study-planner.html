@@ -1666,7 +1666,7 @@
       const bufferRate = parseInt(bufferRateInput.value) / 100;
       const restDays = getRestDays();
 
-      if (!start || !end || diffDays(start, end) >= 0) {
+      if (!start || !end || diffDays(start, end) <= 0) {
         alert('请设置合理的开始日期和截止日期');
         return;
       }
@@ -1683,7 +1683,7 @@
       const partDeadlines = parts.map(p => p.deadline || end);
 
       while (assignedHours < totalNeeded - 0.01) {
-        if (diffDays(end, currentDate) > 0) break;
+        if (diffDays(currentDate, end) > 0) break;
         const d = parseLocalDate(currentDate);
         const isRest = restDays.includes(d.getDay());
         if (isRest) {
