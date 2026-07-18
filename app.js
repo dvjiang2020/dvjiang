@@ -1,6 +1,8 @@
 
 
 
+    window.__appJsLoaded = true;
+
     // 注册 Service Worker（PWA 离线支持）
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
@@ -1634,6 +1636,7 @@
 
       function updateUI() {
         slides.style.transform = `translateX(-${current * 100}%)`;
+        slides.setAttribute('data-current', current);
         titleEl.textContent = `步骤 ${current + 1} / ${ONBOARDING_TOTAL}`;
         prevBtn.disabled = current === 0;
         nextBtn.textContent = current === ONBOARDING_TOTAL - 1 ? '开始使用' : '下一步';

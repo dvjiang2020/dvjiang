@@ -1194,8 +1194,60 @@
     </nav>
   </div>
 
+  <!-- 内联兜底：确保引导层即使 app.js 加载/缓存异常也能显示 -->
+  <script>
+    (function(){
+      function byId(id){ return document.getElementById(id); }
+      function showOverlay(){
+        var el = byId('onboarding-overlay');
+        if(el) el.classList.add('active');
+      }
+      function hideOverlay(){
+        var el = byId('onboarding-overlay');
+        if(el) el.classList.remove('active');
+      }
+      document.addEventListener('DOMContentLoaded', function(){
+        if(window.__appJsLoaded) return;
+        var replay = byId('show-onboarding-btn');
+        var skip = byId('onboarding-skip-btn');
+        var next = byId('onboarding-next');
+        var prev = byId('onboarding-prev');
+        if(replay) replay.addEventListener('click', showOverlay);
+        if(skip) skip.addEventListener('click', hideOverlay);
+        if(next) next.addEventListener('click', function(){
+          var slides = byId('onboarding-slides');
+          if(!slides) return;
+          var current = parseInt(slides.getAttribute('data-current') || '0', 10);
+          if(current < 6){
+            current++;
+            slides.setAttribute('data-current', current);
+            slides.style.transform = 'translateX(-' + (current * 100) + '%)';
+            var title = byId('onboarding-step-title');
+            if(title) title.textContent = '步骤 ' + (current + 1) + ' / 7';
+          } else {
+            hideOverlay();
+          }
+        });
+        if(prev) prev.addEventListener('click', function(){
+          var slides = byId('onboarding-slides');
+          if(!slides) return;
+          var current = parseInt(slides.getAttribute('data-current') || '0', 10);
+          if(current > 0){
+            current--;
+            slides.setAttribute('data-current', current);
+            slides.style.transform = 'translateX(-' + (current * 100) + '%)';
+            var title = byId('onboarding-step-title');
+            if(title) title.textContent = '步骤 ' + (current + 1) + ' / 7';
+          }
+        });
+        try {
+          if(!localStorage.getItem('planner_onboarding_seen')) showOverlay();
+        } catch(e) {}
+      });
+    })();
+  </script>
 
-    <script src="app.js"></script>
+    <script src="app.js?v=2"></script>
 
 <!-- 新用户引导层 -->
   <div class="onboarding-overlay" id="onboarding-overlay">
