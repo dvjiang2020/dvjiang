@@ -1195,6 +1195,86 @@
   </div>
 
   <!-- 内联兜底：确保引导层即使 app.js 加载/缓存异常也能显示 -->
+<!-- 新用户引导层 -->
+  <div class="onboarding-overlay" id="onboarding-overlay">
+    <div class="onboarding-card">
+      <div class="onboarding-header">
+        <h3 id="onboarding-step-title">步骤 1 / 7</h3>
+        <button class="onboarding-skip" id="onboarding-skip-btn">跳过</button>
+      </div>
+      <div class="onboarding-body">
+        <div class="onboarding-slides" id="onboarding-slides">
+          <div class="onboarding-slide">
+            <div class="onboarding-icon">🎯</div>
+            <h4>欢迎使用 David 的效率武器 12</h4>
+            <p>这是一款专为学习者打造的计划工具：设定目标、拆分课程、生成每日任务、打卡追踪、多计划管理、专注计时，一站搞定。</p>
+            <div class="onboarding-tip">
+              <strong>💡 小提示：</strong> 你可以把本网页“添加到主屏幕”，像原生 App 一样全屏使用。
+            </div>
+          </div>
+          <div class="onboarding-slide">
+            <div class="onboarding-icon">📅</div>
+            <h4>第 1 步：设置学习时间</h4>
+            <p>在“当前计划”页面，填写开始日期、总截止日期、每天能投入的学习时长，以及每周想休息的日子。</p>
+            <div class="onboarding-tip">
+              <strong>💡 小提示：</strong> 缓冲时间建议保留 15%，给自己留一些弹性。
+            </div>
+          </div>
+          <div class="onboarding-slide">
+            <div class="onboarding-icon">📚</div>
+            <h4>第 2 步：添加课程模块</h4>
+            <p>列出你要学习的每个 Part 或章节，填写预计耗时（小时）。如果你想某个 Part 提前完成，可以单独设置截止日期。</p>
+            <div class="onboarding-tip">
+              <strong>💡 小提示：</strong> 点击 ⬆️ ⬇️ 可调整模块顺序，系统会按顺序分配学习任务。
+            </div>
+          </div>
+          <div class="onboarding-slide">
+            <div class="onboarding-icon">🚀</div>
+            <h4>第 3 步：生成学习计划</h4>
+            <p>点击“生成学习计划”按钮，系统会自动把总学时拆分到每一天，自动跳过休息日，生成一张清晰的每日任务表。</p>
+            <div class="onboarding-tip">
+              <strong>💡 小提示：</strong> 生成后可以单独编辑某一天的子任务，像思维导图一样拆分。
+            </div>
+          </div>
+          <div class="onboarding-slide">
+            <div class="onboarding-icon">🗓️</div>
+            <h4>第 4 步：每日打卡与总览</h4>
+            <p>切换到“总览”查看进度和里程碑；在“任务”页面每天完成后点击复选框打卡，系统会自动计算完成率。</p>
+            <div class="onboarding-tip">
+              <strong>💡 小提示：</strong> 每天还有一句励志名言，点击 🎲 可换一句。
+            </div>
+          </div>
+          <div class="onboarding-slide">
+            <div class="onboarding-icon">🌳</div>
+            <h4>第 5 步：多计划与专注计时</h4>
+            <p>在“计划”页面可以同时管理多个学习目标；切换到“专注”页面开启倒计时，帮助你进入心流状态。</p>
+            <div class="onboarding-tip">
+              <strong>💡 小提示：</strong> 不同计划可以设置不同的截止日期和课程模块，适合多线程学习。
+            </div>
+          </div>
+          <div class="onboarding-slide">
+            <div class="onboarding-icon">🎉</div>
+            <h4>准备好了吗？</h4>
+            <p>你已经掌握了全部基础操作。点击下方“开始使用”，创建你的第一个学习计划吧！</p>
+            <div class="onboarding-tip">
+              <strong>💡 小提示：</strong> 如需重新查看本教程，可在底部“当前计划”页面找到“查看使用教程”按钮。
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="onboarding-footer">
+        <div class="onboarding-controls">
+          <button class="onboarding-btn secondary" id="onboarding-prev">上一步</button>
+          <div class="onboarding-dots" id="onboarding-dots"></div>
+          <button class="onboarding-btn primary" id="onboarding-next">下一步</button>
+        </div>
+        <div class="onboarding-options">
+          <input type="checkbox" id="onboarding-dont-show">
+          <label for="onboarding-dont-show">不再自动显示</label>
+        </div>
+      </div>
+    </div>
+  </div>
 <script>
 
 
@@ -2896,85 +2976,6 @@
     initToolReset();
   
 </script>
-<!-- 新用户引导层 -->
-  <div class="onboarding-overlay" id="onboarding-overlay">
-    <div class="onboarding-card">
-      <div class="onboarding-header">
-        <h3 id="onboarding-step-title">步骤 1 / 7</h3>
-        <button class="onboarding-skip" id="onboarding-skip-btn">跳过</button>
-      </div>
-      <div class="onboarding-body">
-        <div class="onboarding-slides" id="onboarding-slides">
-          <div class="onboarding-slide">
-            <div class="onboarding-icon">🎯</div>
-            <h4>欢迎使用 David 的效率武器 12</h4>
-            <p>这是一款专为学习者打造的计划工具：设定目标、拆分课程、生成每日任务、打卡追踪、多计划管理、专注计时，一站搞定。</p>
-            <div class="onboarding-tip">
-              <strong>💡 小提示：</strong> 你可以把本网页“添加到主屏幕”，像原生 App 一样全屏使用。
-            </div>
-          </div>
-          <div class="onboarding-slide">
-            <div class="onboarding-icon">📅</div>
-            <h4>第 1 步：设置学习时间</h4>
-            <p>在“当前计划”页面，填写开始日期、总截止日期、每天能投入的学习时长，以及每周想休息的日子。</p>
-            <div class="onboarding-tip">
-              <strong>💡 小提示：</strong> 缓冲时间建议保留 15%，给自己留一些弹性。
-            </div>
-          </div>
-          <div class="onboarding-slide">
-            <div class="onboarding-icon">📚</div>
-            <h4>第 2 步：添加课程模块</h4>
-            <p>列出你要学习的每个 Part 或章节，填写预计耗时（小时）。如果你想某个 Part 提前完成，可以单独设置截止日期。</p>
-            <div class="onboarding-tip">
-              <strong>💡 小提示：</strong> 点击 ⬆️ ⬇️ 可调整模块顺序，系统会按顺序分配学习任务。
-            </div>
-          </div>
-          <div class="onboarding-slide">
-            <div class="onboarding-icon">🚀</div>
-            <h4>第 3 步：生成学习计划</h4>
-            <p>点击“生成学习计划”按钮，系统会自动把总学时拆分到每一天，自动跳过休息日，生成一张清晰的每日任务表。</p>
-            <div class="onboarding-tip">
-              <strong>💡 小提示：</strong> 生成后可以单独编辑某一天的子任务，像思维导图一样拆分。
-            </div>
-          </div>
-          <div class="onboarding-slide">
-            <div class="onboarding-icon">🗓️</div>
-            <h4>第 4 步：每日打卡与总览</h4>
-            <p>切换到“总览”查看进度和里程碑；在“任务”页面每天完成后点击复选框打卡，系统会自动计算完成率。</p>
-            <div class="onboarding-tip">
-              <strong>💡 小提示：</strong> 每天还有一句励志名言，点击 🎲 可换一句。
-            </div>
-          </div>
-          <div class="onboarding-slide">
-            <div class="onboarding-icon">🌳</div>
-            <h4>第 5 步：多计划与专注计时</h4>
-            <p>在“计划”页面可以同时管理多个学习目标；切换到“专注”页面开启倒计时，帮助你进入心流状态。</p>
-            <div class="onboarding-tip">
-              <strong>💡 小提示：</strong> 不同计划可以设置不同的截止日期和课程模块，适合多线程学习。
-            </div>
-          </div>
-          <div class="onboarding-slide">
-            <div class="onboarding-icon">🎉</div>
-            <h4>准备好了吗？</h4>
-            <p>你已经掌握了全部基础操作。点击下方“开始使用”，创建你的第一个学习计划吧！</p>
-            <div class="onboarding-tip">
-              <strong>💡 小提示：</strong> 如需重新查看本教程，可在底部“当前计划”页面找到“查看使用教程”按钮。
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="onboarding-footer">
-        <div class="onboarding-controls">
-          <button class="onboarding-btn secondary" id="onboarding-prev">上一步</button>
-          <div class="onboarding-dots" id="onboarding-dots"></div>
-          <button class="onboarding-btn primary" id="onboarding-next">下一步</button>
-        </div>
-        <div class="onboarding-options">
-          <input type="checkbox" id="onboarding-dont-show">
-          <label for="onboarding-dont-show">不再自动显示</label>
-        </div>
-      </div>
-    </div>
-  </div>
+
 </body>
 </html>
