@@ -1,4 +1,4 @@
-const CACHE_NAME = 'efficiency-weapon-v12-v1';
+const CACHE_NAME = 'efficiency-weapon-v12-v2';
 const PRECACHE_URLS = [
   './study-planner.html',
   './manifest.json',
