@@ -2880,7 +2880,11 @@
 
     // 首次访问自动显示引导
     if (!load('planner_onboarding_seen', false)) {
-      window.addEventListener('load', showOnboarding);
+      if (document.readyState === 'complete') {
+        showOnboarding();
+      } else {
+        window.addEventListener('load', showOnboarding);
+      }
     }
 
     // ========== 一键初始化工具 ==========
